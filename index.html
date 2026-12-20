@@ -1,1 +1,675 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ödematik — Aboneliklerini kontrol et</title>
+<meta name="description" content="Netflix, Spotify, YouTube Premium ve tüm aboneliklerini tek panelde takip et. Planı seç, güncel fiyat otomatik gelsin. Hesap gerekmez, veriler tarayıcında kalır.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b0e1a"><meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://odematik.pages.dev/">
+<meta property="og:site_name" content="Ödematik">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Ödematik — Aboneliklerini kontrol et">
+<meta property="og:description" content="Düzenli ödemelerin kontrolü sende. Hesap yok, banka erişimi yok.">
+<meta property="og:url" content="https://odematik.pages.dev/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237c6cff'/%3E%3Ctext x='16' y='23' font-size='20' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EÖ%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b0e1a;--s:#151926;--s2:#1d2233;--l:#262c42;--t:#eef0fa;--m:#8b94b8;--a:#7c6cff;--a2:#b3a9ff;--r:#ff7b7b;--g:#5fd4a0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
+.app{min-height:100vh}
+.side{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:max(14px,env(safe-area-inset-top)) 16px 10px;background:#090c17;border-bottom:1px solid var(--l)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.2rem;color:var(--a2)}
+.lg{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#7c6cff33;color:var(--a2);font-weight:800}
+.nav,.promo,.sl{display:none}
+.sb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--s);border:1px solid var(--l);border-radius:12px;padding:3px}
+.seg button{background:none;border:0;border-radius:9px;padding:4px 10px;color:var(--m);font-size:.85rem}
+.seg button[aria-pressed=true]{background:var(--a);color:#fff}
+.chip{font-size:.8rem;color:var(--m)}
+main{padding:16px 16px max(36px,env(safe-area-inset-bottom));min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.top h1{margin:0;font-size:1.35rem}.top p{margin:0;color:var(--m);font-size:.9rem}
+.tr2{display:flex;gap:10px;align-items:center}
+.ic{position:relative;width:40px;height:40px;border-radius:50%;background:var(--s);border:1px solid var(--l);font-size:1.05rem}
+.dot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--r)}
+.btn{background:var(--a);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:650}
+.btn:hover{background:#8b7dff}
+.g{background:none;border:1px solid var(--l);border-radius:10px;padding:6px 12px;font-size:.85rem}
+.g:hover{border-color:var(--m)}
+.dash{display:grid;gap:14px;grid-template-columns:1fr 1fr;grid-template-areas:"s1 s2" "ch ch" "qa qa" "dn dn" "ls ls"}
+.card{background:var(--s);border:1px solid var(--l);border-radius:18px;padding:18px;min-width:0}
+.s1{grid-area:s1}.s2{grid-area:s2}.ch{grid-area:ch}.qa{grid-area:qa}.dn{grid-area:dn}.ls{grid-area:ls}
+.k{font-size:.85rem;color:var(--m)}
+.big{font-size:2.1rem;font-weight:750;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:4px 0 10px}
+.pill{display:inline-block;font-size:.76rem;border-radius:8px;padding:2px 9px;background:#5fd4a01f;color:var(--g);white-space:nowrap}
+.pill.r{background:#ff7b7b26;color:var(--r)}.pill.v{background:#7c6cff26;color:var(--a2)}
+h2{font-size:1rem;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:12px}.hd p{margin:0;color:var(--m);font-size:.82rem;font-weight:400}
+.seg2{font-size:.82rem}.seg2 button{padding:3px 10px}
+svg text{fill:var(--m);font-size:9px}
+.don{position:relative;width:150px;height:150px;margin:6px auto 14px}
+.don svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.dc b{font-size:1.15rem;font-variant-numeric:tabular-nums}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.84rem}
+.leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.leg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:700;color:#0b0e1a;flex:none}
+.qr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--l)}
+.qr:first-of-type{border-top:0}.qr .n{flex:1;min-width:0}.qr b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tl input{flex:1;min-width:150px;background:var(--bg);border:1px solid var(--l);border-radius:10px;padding:8px 12px}
+.tl select{width:auto;background:var(--bg);border:1px solid var(--l);border-radius:10px;padding:8px}
+.th{display:none}
+.tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 0;border-top:1px solid var(--l)}
+.tr.off{opacity:.55}.nm{display:flex;align-items:center;gap:12px;flex:1;min-width:150px}.nm b{display:block;overflow-wrap:anywhere}
+.p{font-variant-numeric:tabular-nums;font-weight:600}
+.st{font-size:.8rem}.st.a{color:var(--g)}.st.o{color:var(--r)}
+.act{display:flex;gap:6px;flex-wrap:wrap;flex-basis:100%;justify-content:flex-end}
+.act button{background:none;border:1px solid var(--l);border-radius:8px;padding:2px 10px;font-size:.8rem;color:var(--m)}
+.act button:hover{color:var(--t)}.act .arm{border-color:var(--r);color:var(--r)}
+.empty{color:var(--m);margin:0}
+.ban{border:1px solid var(--a);border-radius:14px;padding:10px 16px;margin-bottom:14px;background:#7c6cff1f}.ban p{margin:2px 0}
+.mf{margin-top:28px;color:var(--m);font-size:.82rem}.mf p{margin:4px 0}.mf a,.mf button,.sl a,.sl button{background:none;border:0;color:var(--m);text-decoration:underline;padding:0}
+dialog{background:var(--s);color:var(--t);border:1px solid var(--l);border-radius:20px;padding:20px;width:min(480px,calc(100% - 24px));max-height:92vh}
+dialog::backdrop{background:#000a}dialog h2{font-size:1.15rem;margin:0 0 6px}dialog p{color:var(--m);font-size:.93rem}
+label{display:block;font-size:.86rem;color:var(--m);margin-top:12px}
+dialog input,dialog select{width:100%;background:var(--bg);border:1px solid var(--l);border-radius:10px;padding:10px;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fa{display:flex;gap:8px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}a.btn{text-decoration:none;display:inline-block}
+@media(min-width:900px){
+ .app{display:grid;grid-template-columns:230px minmax(0,1fr)}
+ .side{position:sticky;top:0;height:100vh;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;padding:22px 14px;border:0;border-right:1px solid var(--l)}
+ .nav{display:grid;gap:4px;margin-top:18px}
+ .nav a,.nav button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:12px;color:var(--m);text-decoration:none;background:none;border:0;text-align:left}
+ .nav a:hover,.nav button:hover{color:var(--t);background:var(--s)}.nav .on{background:var(--a);color:#fff}
+ .promo{display:block;margin-top:auto;background:linear-gradient(140deg,#2a2470,var(--s));border:1px solid var(--l);border-radius:16px;padding:14px;font-size:.86rem}
+ .promo p{margin:2px 0 10px;color:var(--m)}.promo .btn{width:100%;padding:8px}
+ .sb{flex-direction:column;align-items:flex-start;margin-top:12px}.sl{display:block;font-size:.82rem;color:var(--m)}
+ .mf{display:none}main{padding:24px}
+}
+@media(min-width:1200px){
+ .dash{grid-template-columns:230px minmax(0,1fr) 320px;grid-template-areas:"s1 ch qa" "s2 ch qa" "ls ls dn"}
+}
+@media(min-width:900px) and (max-width:1199px){.dash{grid-template-areas:"s1 s2" "ch ch" "qa dn" "ls ls"}}
+@media(min-width:760px){
+ .th,.tr{display:grid;grid-template-columns:minmax(0,2.4fr) 1fr 1fr 70px auto;align-items:center;gap:12px}
+ .th{color:var(--m);font-size:.8rem;padding:0 0 8px}.act{flex-basis:auto}
+}
+@media(prefers-reduced-motion:no-preference){.bar path.ln{stroke-dasharray:900;animation:dr 1s ease-out}@keyframes dr{from{stroke-dashoffset:900}}dialog[open]{animation:pop .18s ease-out}@keyframes pop{from{opacity:0;transform:translateY(8px)}}}
 
+/* Ödematik UI refresh — dashboard-first, responsive */
+:root{
+ --bg:#090b13;--s:#111522;--s2:#171d2d;--l:#252d43;
+ --t:#f2f3fb;--m:#929bb8;--a:#806bff;--a2:#b9adff;
+ --r:#ff777f;--g:#55d6a2;
+}
+body{
+ background:
+  radial-gradient(ellipse at 72% -18%,rgba(124,108,255,.13),transparent 42%),
+  var(--bg);
+ letter-spacing:-.01em;
+}
+.app{max-width:1800px;margin:0 auto}
+.side{
+ background:rgba(10,13,23,.96);
+ border-color:rgba(145,155,190,.13);
+}
+.brand{font-size:1.25rem;letter-spacing:-.04em;color:#f1efff}
+.lg{border-radius:11px;background:linear-gradient(145deg,#927eff,#5e4bd4);color:#fff;box-shadow:0 7px 20px #7059ed40}
+.nav a,.nav button{transition:background .18s,color .18s,transform .18s}
+.nav a:hover,.nav button:hover{transform:translateX(2px)}
+.nav .on{box-shadow:0 7px 18px #7059ed35}
+main{padding:clamp(18px,2.2vw,34px)}
+.top{margin-bottom:22px}
+.top h1{font-size:clamp(1.45rem,2vw,1.9rem);letter-spacing:-.045em}
+.top p{margin-top:4px}
+.btn{background:linear-gradient(135deg,#8d79ff,#7058ed);box-shadow:0 7px 18px #7059ed30;transition:transform .18s,filter .18s}
+.btn:hover{background:linear-gradient(135deg,#9c8cff,#7d68f5);transform:translateY(-1px)}
+.ic{transition:border-color .18s,background .18s}
+.ic:hover{border-color:#8170ef;background:#1b2032}
+.dash{gap:15px}
+.card{
+ background:linear-gradient(155deg,rgba(24,29,45,.98),rgba(16,21,33,.98));
+ border:1px solid rgba(145,155,190,.14);
+ border-radius:17px;padding:clamp(15px,1.35vw,21px);
+ box-shadow:0 12px 34px rgba(0,0,0,.13);
+ transition:border-color .2s,transform .2s;
+}
+.card:hover{border-color:rgba(157,143,255,.27)}
+.k,.hd p{color:#9aa4c2}
+.big{font-size:clamp(1.7rem,2.4vw,2.25rem);letter-spacing:-.055em}
+.pill{border:1px solid rgba(95,212,160,.13);padding:3px 9px}
+.pill.v{border-color:#8e7bff2b}
+.pill.r{border-color:#ff7b7b35}
+h2{letter-spacing:-.025em}
+.hd{margin-bottom:16px}
+.seg{background:#0d1220;border-color:#2a3148}
+.seg button[aria-pressed=true]{box-shadow:0 3px 10px #7059ed40}
+svg text{font-size:9px}
+.don{width:clamp(128px,10vw,158px);height:clamp(128px,10vw,158px)}
+.leg{font-size:.78rem;gap:8px 10px}
+.av{border-radius:12px;box-shadow:inset 0 0 0 1px #ffffff22}
+.qr{padding:11px 0;border-color:#252d43}
+.qr .chip{display:block;margin-top:2px}
+.tr{padding:13px 0;border-color:#252d43}
+.nm b{font-weight:650}
+.p{font-size:.94rem}
+.act button{padding:5px 10px;transition:all .15s}
+.act button:hover{border-color:#8878ff;color:#fff;background:#806bff14}
+.tl input,.tl select{background:#0d1220;border-color:#2a3148}
+.tl input:focus,.tl select:focus,dialog input:focus,dialog select:focus{border-color:var(--a);outline:0}
+dialog{
+ background:linear-gradient(155deg,#1a2031,#111522);
+ border-color:#303951;box-shadow:0 24px 80px #0009;
+}
+dialog h2{font-size:1.2rem}
+dialog label{color:#aeb6ce}
+dialog input,dialog select{background:#0d1220;border-color:#303951}
+.ban{background:linear-gradient(110deg,#30265a,#191b31);border-color:#5948a7}
+.mf{line-height:1.7}
+@media(min-width:1200px){
+ .app{grid-template-columns:238px minmax(0,1fr)}
+ .side{padding:26px 16px}
+ .nav{gap:7px}
+ .nav a,.nav button{padding:12px 13px}
+ .promo{background:linear-gradient(145deg,#28205e,#171b2a 75%);border-color:#3c3769}
+ .dash{grid-template-columns:minmax(190px,.78fr) minmax(360px,1.55fr) minmax(260px,1fr);gap:16px}
+}
+@media(min-width:900px) and (max-width:1199px){
+ .app{grid-template-columns:215px minmax(0,1fr)}
+ .dash{gap:14px}
+}
+@media(max-width:899px){
+ .side{position:relative;padding:13px 16px 12px;gap:10px}
+ .side .brand{font-size:1.12rem}
+ .side .nav{display:flex;order:3;width:100%;gap:7px;overflow-x:auto;padding:2px 0 1px}
+ .side .nav a,.side .nav button{display:flex;align-items:center;white-space:nowrap;flex:0 0 auto;border:1px solid var(--l);border-radius:10px;padding:7px 11px;font-size:.83rem}
+ .side .nav .on{border-color:transparent}
+ .side .sb{margin-left:auto}
+ .side .promo,.side .sl{display:none}
+ main{padding:18px 14px 30px}
+ .dash{grid-template-columns:1fr 1fr;grid-template-areas:"s1 s2" "ch ch" "qa qa" "dn dn" "ls ls";gap:12px}
+ .card{padding:15px;border-radius:15px}
+ .top{align-items:flex-start}
+ .top h1{font-size:1.4rem}
+ .btn{padding:9px 12px}
+ .tr2{gap:7px}
+ .ic{width:38px;height:38px}
+}
+@media(max-width:430px){
+ .side{align-items:flex-start}
+ .side .sb{width:100%;margin:0;justify-content:space-between}
+ .top{gap:8px}
+ .top p{font-size:.82rem}
+ .top .btn{font-size:.83rem;padding:9px 10px}
+ .dash{gap:10px}
+ .card{padding:13px}
+ .big{font-size:1.55rem}
+ .k{font-size:.77rem}
+ .pill{font-size:.68rem}
+ .leg{grid-template-columns:1fr 1fr;font-size:.72rem}
+ .tl{gap:7px}
+ .tl input{min-width:120px}
+}
+
+
+/* Public information pages */
+.public-area{margin-top:30px;scroll-margin-top:18px}
+.public-head{max-width:760px;margin:0 0 16px}
+.public-head h2{display:block;font-size:clamp(1.35rem,2.4vw,1.8rem);margin:6px 0}
+.public-head p{color:var(--m);margin:6px 0}
+.eyebrow,.article-tag{display:inline-block;color:var(--a2);font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.editorial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.editorial-card,.feedback-panel,.faq-list details{background:linear-gradient(155deg,rgba(24,29,45,.98),rgba(16,21,33,.98));border:1px solid rgba(145,155,190,.16);border-radius:16px;padding:18px;min-width:0}
+.editorial-card h3,.feedback-panel h3{font-size:1.05rem;margin:8px 0}
+.editorial-card p,.editorial-card li,.feedback-panel p,.faq-list p{color:#b4bdd5;font-size:.91rem}
+.editorial-card p:last-child{margin-bottom:0}
+.editorial-card ol{padding-left:20px}
+.editorial-card li{padding:3px 0}
+.faq-list{display:grid;gap:9px}
+.faq-list details{padding:0}
+.faq-list summary{cursor:pointer;list-style:none;padding:15px 18px;font-weight:650}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary:after{content:"＋";float:right;color:var(--a2)}
+.faq-list details[open] summary:after{content:"−"}
+.faq-list details p{padding:0 18px 14px;margin:0}
+.feedback-panel{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;align-items:start}
+.feedback-panel form{display:grid;gap:8px}
+.feedback-panel label{margin:5px 0 0}
+.feedback-panel select,.feedback-panel textarea{width:100%;background:#0d1220;border:1px solid #303951;border-radius:10px;padding:10px;color:var(--t);font:inherit}
+.feedback-panel textarea{resize:vertical}
+.form-note{min-height:1.3em;margin:0}
+.contact-panel{grid-template-columns:1fr auto;align-items:center}
+@media(max-width:650px){.editorial-grid,.feedback-panel,.contact-panel{grid-template-columns:1fr}.public-area{margin-top:24px}.editorial-card,.feedback-panel{padding:15px}}
+
+</style><!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"66c7d2cecdb34d43a9c3f57523efcedf"}'></script>
+<!-- End Cloudflare Web Analytics -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Ödematik",
+  "url":"https://odematik.pages.dev/",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Web",
+  "inLanguage":"tr-TR",
+  "description":"Düzenli abonelik ve ödeme tarihlerini takip etmeye yardımcı olan ücretsiz web aracı."
+}
+</script>
+</head>
+<body><div class="app">
+<aside class="side">
+ <div class="brand"><span class="lg">Ö</span>Ödematik</div>
+ <nav class="nav"><a href="#panel" class="on">▦ Panel</a><a href="#liste">☰ Aboneliklerim</a><a href="#rehber">📚 Rehber</a><a href="#sss">❔ Sık sorulanlar</a><a href="#yorum">✉ Görüş bildir</a><button id="nv">🔒 Takvim <span class="pill v">Premium</span></button></nav>
+ <div class="sb"><div class="seg" id="cs" role="group" aria-label="Gösterim para birimi"></div><span class="chip" id="rt"></span><button class="g" id="rf">↻ Kurlar</button></div>
+ <div class="promo"><b>Premium</b><p>Takvim hatırlatmaları ve daha fazlası yakında.</p><button class="btn" id="pm">Haberdar ol</button></div>
+ <div class="sl"><a href="mailto:adogukan572@gmail.com">İletişim</a> · <button id="pb">Gizlilik</button></div>
+</aside>
+<main id="panel">
+<div class="top"><div><h1>Kontrol paneli</h1><p>Tüm düzenli ödemelerin tek yerde.</p></div>
+<div class="tr2"><button class="ic" id="bell" aria-label="Bildirimler">🔔<span class="dot" id="dot" hidden></span></button><button class="btn" id="add">＋ Abonelik ekle</button></div></div>
+<div id="bn"></div>
+<div class="dash">
+ <div class="card s1" id="s1"></div><div class="card s2" id="s2"></div>
+ <div class="card ch"><div class="hd"><div><h2>Harcama grafiği</h2><p>Önümüzdeki 12 ayın tahmini ödemeleri</p></div><div class="seg seg2" id="cm"><button data-cm="m">Aylık</button><button data-cm="c">Birikimli</button></div></div><div id="cv"></div><p class="chip" id="ms"></p></div>
+ <div class="card qa"><div class="hd"><div><h2>Yaklaşan ödemeler</h2><p id="uc"></p></div></div><div id="up"></div></div>
+ <div class="card dn"><div class="hd"><div><h2>Kategori dağılımı</h2><p>Aylık harcamaya göre</p></div></div><div id="ds"></div></div>
+ <div class="card ls" id="liste"><div class="hd"><div><h2>Aboneliklerim</h2><p id="ct"></p></div></div>
+  <div class="tl"><input id="q" type="search" placeholder="Abonelik ara" aria-label="Abonelik ara"><select id="sf" aria-label="Durum"><option value="all">Tümü</option><option value="act">Aktif</option><option value="off">İptal edilenler</option></select></div>
+  <div class="th"><span>Platform</span><span>Ücret</span><span>Sonraki ödeme</span><span>Durum</span><span></span></div><div id="ls"></div></div>
+</div>
+
+<section class="public-area" id="rehber" aria-labelledby="rehber-title">
+  <div class="public-head">
+    <span class="eyebrow">Ödematik rehber</span>
+    <h2 id="rehber-title">Aboneliklerini daha bilinçli yönet</h2>
+    <p>Düzenli ödemelerini tek yerde gör, kullanmadığın hizmetleri fark et ve bütçeni planlarken kontrolü elinde tut.</p>
+  </div>
+  <div class="editorial-grid">
+    <article class="editorial-card">
+      <span class="article-tag">Başlangıç rehberi</span>
+      <h3>Abonelik takibi nasıl yapılır?</h3>
+      <p>Önce kullandığın dijital servisleri listele. Her biri için ücret, para birimi, ödeme sıklığı ve yenileme tarihini ekle. Ödematik bu bilgileri aylık karşılaştırılabilir tutara dönüştürerek düzenli giderlerini görmene yardımcı olur.</p>
+      <p>Listeyi ayda bir kontrol et. Artık kullanmadığın planları iptal etmeyi, aynı işi yapan birden fazla hizmete ödeme yapıp yapmadığını ve yıllık planların yenileme tarihlerini gözden geçir. İptal işlemini her zaman ilgili hizmet sağlayıcının kendi hesabından tamamla.</p>
+    </article>
+    <article class="editorial-card">
+      <span class="article-tag">Bütçe önerileri</span>
+      <h3>Abonelik giderlerini azaltmanın 6 yolu</h3>
+      <ol>
+        <li>Son 30 günde kullanmadığın servisleri belirle.</li>
+        <li>Aynı içerik veya işlevi sunan planları karşılaştır.</li>
+        <li>Öğrenci veya aile planı koşullarını sağlayıp sağlamadığını kontrol et.</li>
+        <li>Deneme üyeliklerinin bitiş tarihini takvime ekle.</li>
+        <li>Yıllık ödeme öncesinde toplam maliyeti ve iptal koşullarını oku.</li>
+        <li>Fiyat değişikliklerini sağlayıcının resmî duyurularından doğrula.</li>
+      </ol>
+      <p>En ucuz seçenek her zaman en uygun seçenek değildir. Gerçek kullanımını ve iptal koşullarını birlikte değerlendir.</p>
+    </article>
+    <article class="editorial-card">
+      <span class="article-tag">Güvenlik</span>
+      <h3>Abonelik dolandırıcılıklarına karşı dikkat</h3>
+      <p>Aboneliğini iptal etmek veya yenilemek için gelen beklenmedik bağlantılara tıklama. İşlemi doğrudan hizmetin resmî uygulamasından veya adresini kendin yazarak açtığın web sitesinden yap. Kart bilgilerini, tek kullanımlık şifrelerini ve hesap parolanı kimseyle paylaşma.</p>
+      <p>Ödematik banka hesabına bağlanmaz ve senden kart bilgisi istemez. Buraya eklediğin abonelik bilgileri bu sürümde kullandığın tarayıcıda saklanır.</p>
+    </article>
+    <article class="editorial-card">
+      <span class="article-tag">Hesaplama</span>
+      <h3>Aylık ve yıllık abonelik maliyeti nasıl karşılaştırılır?</h3>
+      <p>Haftalık ödemeyi yaklaşık 52 haftalık yıl üzerinden, yıllık ödemeyi 12 aya bölerek aylık ortalamaya çevirmek karşılaştırmayı kolaylaştırır. Ödematik de gösterge panelinde bu yaklaşımı kullanır. Bu değer bir bütçe tahminidir; fatura tutarı, vergi, kur ve sağlayıcı fiyat değişiklikleri farklılık yaratabilir.</p>
+      <p>Yabancı para birimindeki kayıtlar için ekranda gösterilen kur yaklaşık dönüşüm içindir. Bankanın veya kart kuruluşunun uyguladığı kur ve komisyon farklı olabilir.</p>
+    </article>
+  </div>
+</section>
+
+<section class="public-area" id="sss" aria-labelledby="sss-title">
+  <div class="public-head">
+    <span class="eyebrow">Yardım merkezi</span>
+    <h2 id="sss-title">Sık sorulan sorular</h2>
+    <p>Ödematik'in nasıl çalıştığı ve verilerinin nasıl korunduğu hakkında kısa yanıtlar.</p>
+  </div>
+  <div class="faq-list">
+    <details><summary>Ödematik ücretli mi?</summary><p>Bu sürümde temel abonelik takip özellikleri ücretsizdir. Premium alanı tanıtım amaçlıdır; ücretli üyelik veya ödeme altyapısı şu anda etkin değildir.</p></details>
+    <details><summary>Hesap açmam gerekiyor mu?</summary><p>Hayır. Bu sürümde üyelik veya giriş sistemi bulunmaz. Kayıtların kullandığın tarayıcıda saklanır.</p></details>
+    <details><summary>Aboneliklerim başka cihazda görünür mü?</summary><p>Hayır. Veriler bulut hesabına eşitlenmez. Başka cihaza geçerken özel yedekleme bölümünden JSON yedeği indirip diğer cihazda geri yüklemen gerekir.</p></details>
+    <details><summary>Ödematik aboneliğimi benim yerime iptal eder mi?</summary><p>Hayır. Ödematik yalnızca takip ve hatırlatma amacıyla kullanılır. İptal işlemini ilgili platformun resmî uygulamasından veya web sitesinden yapmalısın.</p></details>
+    <details><summary>Fiyatlar kesin ve güncel mi?</summary><p>Platform fiyatları değişebilir ve ülkeye, plana, vergiye veya satın alma kanalına göre farklılaşabilir. Hazır listedeki fiyatları yaklaşık başlangıç bilgisi olarak değerlendir; ödeme yapmadan önce sağlayıcının resmî fiyat sayfasını kontrol et. İstersen kendi ödediğin tutarı elle girebilirsin.</p></details>
+    <details><summary>Ödematik banka veya kart bilgilerimi görüyor mu?</summary><p>Hayır. Bu sürüm banka hesabına bağlanmaz ve kart bilgisi istemez. Abonelik adı, tutarı ve ödeme tarihi gibi girdiğin kayıtlar tarayıcının yerel depolamasında tutulur.</p></details>
+    <details><summary>Bildirimler site kapalıyken gelir mi?</summary><p>Hayır. Mevcut tarayıcı bildirimi kontrolü sayfa açıkken çalışır. Site kapalıyken veya tarayıcı tamamen kapatıldığında güvenilir bir bildirim hizmeti sunmaz.</p></details>
+    <details><summary>Verilerimi nasıl silebilirim?</summary><p>Abonelik kayıtlarını uygulama içinden silebilirsin. Tarayıcı verilerini temizlemek de yerel kayıtları kaldırabilir. Silmeden önce gerekliyse yedek dosyası oluştur.</p></details>
+  </div>
+</section>
+
+<section class="public-area" id="yorum" aria-labelledby="yorum-title">
+  <div class="public-head">
+    <span class="eyebrow">Geri bildirim</span>
+    <h2 id="yorum-title">Ödematik hakkında görüşünü paylaş</h2>
+    <p>Önerilerin, hata bildirimlerin ve deneyimin ürünün geliştirilmesine yardımcı olur.</p>
+  </div>
+  <div class="feedback-panel">
+    <div>
+      <h3>Görüş ve değerlendirme gönder</h3>
+      <p>Gönderdiğin mesaj e-posta uygulamanda taslak olarak açılır. Mesajın bize ulaşması için e-postayı senin göndermen gerekir. Paylaşılan yorumlar yayınlanmadan önce incelenir; bu sayfada doğrulanmamış kullanıcı yorumları gösterilmez.</p>
+    </div>
+    <form id="feedbackForm">
+      <label for="fbType">Görüş türü</label>
+      <select id="fbType" required><option value="Genel değerlendirme">Genel değerlendirme</option><option value="Özellik önerisi">Özellik önerisi</option><option value="Hata bildirimi">Hata bildirimi</option><option value="Gizlilik sorusu">Gizlilik sorusu</option></select>
+      <label for="fbRating">Puanın</label>
+      <select id="fbRating" required><option value="5/5">5 — Çok iyi</option><option value="4/5">4 — İyi</option><option value="3/5">3 — Orta</option><option value="2/5">2 — Geliştirilmeli</option><option value="1/5">1 — Yetersiz</option></select>
+      <label for="fbMessage">Mesajın</label>
+      <textarea id="fbMessage" rows="4" maxlength="1500" placeholder="Deneyimini veya önerini yaz..." required></textarea>
+      <button class="btn" type="submit">E-posta taslağını oluştur</button>
+      <p class="form-note" id="fbStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="public-area" id="hakkimizda" aria-labelledby="about-title">
+  <div class="public-head">
+    <span class="eyebrow">Hakkımızda</span>
+    <h2 id="about-title">Ödematik nedir?</h2>
+  </div>
+  <div class="editorial-card">
+    <p>Ödematik, dijital servisler ve diğer düzenli abonelikler için kişisel takip alanı sunan bağımsız bir web aracıdır. Amacı; ödeme tarihlerini, plan ücretlerini ve yaklaşık dönemsel toplamları tek ekranda görmeyi kolaylaştırmaktır.</p>
+    <p>Ödematik bir banka, ödeme kuruluşu veya abonelik sağlayıcısı değildir. Platformlarla resmî ortaklığı olduğu iddiasında bulunmaz ve kullanıcı adına satın alma ya da iptal işlemi gerçekleştirmez. Marka ve hizmet adları ilgili sahiplerine aittir.</p>
+    <p>Hazır plan ve fiyat bilgileri bilgilendirme kolaylığı içindir. Fiyatlar zamanla değişebileceğinden nihai bilgi için ilgili hizmet sağlayıcının resmî kanallarını kontrol et.</p>
+  </div>
+</section>
+
+<section class="public-area" id="iletisim" aria-labelledby="contact-title">
+  <div class="public-head">
+    <span class="eyebrow">İletişim</span>
+    <h2 id="contact-title">Bize ulaş</h2>
+    <p>Hata bildirimi, öneri, gizlilik talebi veya genel sorular için e-posta gönderebilirsin.</p>
+  </div>
+  <div class="feedback-panel contact-panel">
+    <div><h3>Ödematik destek</h3><p>Mesajına konu başlığı eklemen, talebini daha hızlı anlamamıza yardımcı olur.</p></div>
+    <a class="btn" href="mailto:adogukan572@gmail.com?subject=%C3%96dematik%20ileti%C5%9Fim">E-posta gönder</a>
+  </div>
+</section>
+
+<div class="mf"><p>Ödematik · Kayıtların bu tarayıcıda saklanır. Banka hesabına erişmez.</p><p>Plan fiyatları Aralık 2026 itibarıyla Türkiye fiyatlarıdır; platformlar değiştirebilir, ücreti düzenleyebilirsin.</p><p><a href="#hakkimizda">Hakkımızda</a> · <a href="#rehber">Rehber</a> · <a href="#sss">Sık sorulanlar</a> · <a href="#yorum">Görüş bildir</a> · <a href="#iletisim">İletişim</a> · <button id="pb2">Gizlilik</button></p></div>
+</main></div>
+
+<dialog id="fd"><form id="f"><h2 id="ft"></h2>
+<label>Platform<select name="p"></select></label>
+<label id="lq">Plan<select name="q"></select></label>
+<label id="ln">Abonelik adı<input name="n" maxlength="60" autocomplete="off"></label>
+<label id="lk">Kategori<select name="k"></select></label>
+<div class="two"><label>Ücret<input name="a" type="number" min="0" step="0.01" required inputmode="decimal"></label>
+<label>Para birimi<select name="c"><option>TRY</option><option>USD</option><option>EUR</option><option>GBP</option></select></label></div>
+<div class="two"><label>Ödeme sıklığı<select name="f"><option value="m">Aylık</option><option value="y">Yıllık</option><option value="w">Haftalık</option></select></label>
+<label>Sonraki ödeme<input name="date" type="date" required></label></div>
+<label>Hatırlatma<select name="r"><option value="3">3 gün önce</option><option value="1">1 gün önce</option><option value="7">7 gün önce</option><option value="0">Kapalı</option></select></label>
+<div class="fa"><button type="button" class="g" id="cx">Vazgeç</button><button class="btn">Kaydet</button></div></form></dialog>
+
+<dialog id="pv"><h2>Gizlilik</h2>
+<p>Abonelik kayıtların yalnızca bu tarayıcıda (localStorage) saklanır. Hesap, giriş ya da analiz aracı yoktur; kayıtların sunucuya gönderilmez.</p>
+<p>Güncel kur için tarayıcın open.er-api.com adresine (yedek: frankfurter.dev) yalnızca kur bilgisini istemek için bağlanır. Abonelik verilerin bu isteklerde yer almaz.</p>
+<p>Site Cloudflare Pages üzerinde barındırılır; barındırıcının standart erişim kayıtları tutulabilir. Tarayıcı verini silersen kayıtların da silinir. Sorular için: adogukan572@gmail.com</p>
+<div class="fa"><button class="btn" onclick="this.closest('dialog').close()">Kapat</button></div></dialog>
+
+<dialog id="pd"><h2>Takvim aktarımı Premium ile geliyor</h2>
+<p>Ödeme günlerini telefonunun takvimine alarmlı ekleme özelliği Premium'a dahil olacak. Premium henüz yayında değil; çıktığında haber vermemizi istersen bir e-posta yeterli.</p>
+<div class="fa"><button class="g" onclick="this.closest('dialog').close()">Kapat</button><a class="btn" href="mailto:adogukan572@gmail.com?subject=%C3%96dematik%20Premium&body=Premium%20%C3%A7%C4%B1kt%C4%B1%C4%9F%C4%B1nda%20haber%20verin.">Bana haber ver</a></div></dialog>
+
+
+<dialog id="ownerBackup" aria-labelledby="ownerBackupTitle">
+  <h2 id="ownerBackupTitle">Özel veri yönetimi</h2>
+  <p>Bu bölüm normal site menülerinde görünmez. Yedek dosyası bu tarayıcıdaki Ödematik kayıtlarını içerir.</p>
+  <div class="fa" style="justify-content:flex-start">
+    <button type="button" class="btn" id="ownerExport">Yedeği indir</button>
+    <button type="button" class="g" id="ownerImport">Yedekten geri yükle</button>
+    <input type="file" id="ownerFile" accept="application/json,.json" hidden>
+  </div>
+  <p id="ownerBackupStatus" role="status" aria-live="polite"></p>
+  <div class="fa"><button type="button" class="g" id="ownerClose">Kapat</button></div>
+</dialog>
+
+<script>
+(()=>{
+const K='odematik.v2',RK='odematik.rates',NK='odematik.sent',PREMIUM=false;
+const SYM={TRY:'₺',USD:'$',EUR:'€',GBP:'£'},FL={w:'Haftalık',m:'Aylık',y:'Yıllık'};
+const C=['Sosyal Medya','Dizi & Film','Spor & Canlı TV','Müzik','Oyun','Yapay Zeka','Yazılım & Bulut','Alışveriş','Diğer'];
+const COL=['#7c6cff','#ff7b9c','#4fc3f7','#5fd4a0','#ffb86b','#c792ea','#82aaff','#f5d36b','#8b94b8'];
+// [platform, kategori, [[plan, ücret TL, sıklık?]]]. Planı boş olanlarda ücreti kullanıcı girer. Fiyatlar: Aralık 2026, Türkiye.
+const P=[
+['YouTube Premium',0,[['Bireysel',119.99],['Aile',239.99],['Öğrenci',79.99],['Lite',79.99]]],
+['Instagram Plus',0,[['Aylık',55.99]]],['Facebook Plus',0,[['Aylık',55.99]]],['WhatsApp Plus',0,[['Aylık',41.99]]],
+['Meta One',0,[['Core',259],['Premium',729]]],
+['Telegram Premium',0,[['App Store',27.99]]],
+['Discord Nitro',0,[['Nitro Basic',99.99],['Nitro',259.99]]],
+['TikTok',0,[]],['X Premium',0,[]],['LinkedIn Premium',0,[]],['Snapchat+',0,[]],
+['Netflix',1,[['Temel',259.99],['Standart',389.99],['Premium',499.99]]],
+['Disney+',1,[['Reklamlı',249.9],['Reklamsız',449.9]]],
+['HBO Max',1,[['Reklamlı Temel',199.9],['Standart',229.9],['Özel',299.9]]],
+['Amazon Prime',1,[['Prime',99.9],['Reklamsız izleme ek paketi',59.9]]],
+['Exxen',1,[]],['Gain',1,[]],['TV+',1,[]],['MUBI',1,[]],['D-Smart GO',1,[]],
+['TOD',2,[['Süper Lig (aylık ödemeli)',1590]]],['beIN CONNECT',2,[]],['S Sport Plus',2,[]],
+['Spotify',3,[['Bireysel',115],['Öğrenci',60],['Duo',159],['Aile',199]]],
+['Apple Music',3,[['Öğrenci',49.99],['Bireysel',89.99],['Aile',149.99]]],
+['Tidal',3,[]],['Deezer',3,[]],['Fizy',3,[]],
+['Xbox Game Pass',4,[['Essential',269],['Premium',409],['PC',419],['Ultimate',529]]],
+['PlayStation Plus',4,[['Essential',400],['Extra',600],['Deluxe',710]]],
+['Nintendo Switch Online',4,[]],['EA Play',4,[]],
+['ChatGPT',5,[['Go',249.99],['Plus',999.99]]],['Claude',5,[]],['Perplexity',5,[]],
+['iCloud+',6,[['50 GB',49.99],['200 GB',169.99],['2 TB',549.99]]],
+['Google One',6,[['2 TB / AI Plus',359.99]]],
+['Microsoft 365',6,[['Bireysel (yıllık)',3299.99,'y']]],
+['Adobe Creative Cloud',6,[]],['Canva',6,[]],['Notion',6,[]],['Dropbox',6,[]],
+['Trendyol Plus',7,[]],['Hepsiburada Premium',7,[]]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let S={subs:[],disp:'TRY'},R=null,flt='all',cm='m',editId=null,armed=null;
+try{const d=JSON.parse(localStorage.getItem(K));if(d&&Array.isArray(d.subs))S=d}catch{}
+try{R=JSON.parse(localStorage.getItem(RK))}catch{}
+if(!SYM[S.disp])S.disp='TRY';
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{alert('Kayıt yapılamadı: tarayıcı depolaması dolu ya da kapalı.')}};
+const money=(a,c)=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:c}).format(a);
+const short=a=>new Intl.NumberFormat('tr-TR',{notation:'compact',maximumFractionDigits:1}).format(a);
+const conv=(a,f,t)=>R&&R.r[f]&&R.r[t]?a/R.r[f]*R.r[t]:null;
+const mo=s=>s.a*(s.f==='w'?52/12:s.f==='y'?1/12:1);
+const T=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
+const days=d=>Math.round((d-T())/864e5);
+const left=n=>n<=0?'Bugün':n===1?'Yarın':n+' gün sonra';
+const fd=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long'});
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const ci=s=>{const i=C.indexOf(s.k);return i<0?C.length-1:i};
+function nxt(s){const t=T(),a=new Date(s.date+'T00:00');if(a>=t)return a;
+ if(s.f==='w'){const n=Math.ceil(Math.round((t-a)/864e5)/7);return new Date(a.getFullYear(),a.getMonth(),a.getDate()+7*n)}
+ const st=s.f==='y'?12:1,at=k=>{const m=a.getMonth()+k,l=new Date(a.getFullYear(),m+1,0).getDate();return new Date(a.getFullYear(),m,Math.min(a.getDate(),l))};
+ let k=(t.getFullYear()-a.getFullYear())*12+t.getMonth()-a.getMonth();k=Math.floor(k/st)*st;let d=at(k);while(d<t){k+=st;d=at(k)}return d}
+
+async function rates(force){
+ if(!force&&R&&Date.now()-R.t<216e5)return render();
+ let n=null;
+ try{const j=await(await fetch('https://open.er-api.com/v6/latest/USD')).json();if(j.result!=='success')throw 0;n={t:Date.now(),r:{USD:1,TRY:j.rates.TRY,EUR:j.rates.EUR,GBP:j.rates.GBP}}}
+ catch{try{const j=await(await fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=TRY,EUR,GBP')).json();n={t:Date.now(),r:{USD:1,...j.rates}}}catch{}}
+ if(n&&n.r.TRY&&n.r.EUR&&n.r.GBP){R=n;try{localStorage.setItem(RK,JSON.stringify(R))}catch{}}
+ else if(force)alert('Kurlar alınamadı. İnternet bağlantını kontrol et.');
+ render()}
+
+function chart(A){
+ const now=new Date(),m=Array(12).fill(0);
+ A.forEach(s=>{if(s.f==='y'){const v=conv(s.a,s.c,S.disp),d=nxt(s),i=(d.getFullYear()-now.getFullYear())*12+d.getMonth()-now.getMonth();if(v!=null&&i>=0&&i<12)m[i]+=v}
+  else{const v=conv(mo(s),s.c,S.disp);if(v!=null)for(let i=0;i<12;i++)m[i]+=v}});
+ let v=m;if(cm==='c'){let t=0;v=m.map(x=>t+=x)}
+ const mx=Math.max(...v,1),X=i=>34+i*(352/11),Y=x=>150-x/mx*120,pts=v.map((x,i)=>[X(i),Y(x)]);
+ const ln=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+ return `<svg class="bar" viewBox="0 0 400 176" role="img" aria-label="Aylık tahmini harcama grafiği"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c6cff" stop-opacity=".45"/><stop offset="1" stop-color="#7c6cff" stop-opacity="0"/></linearGradient></defs>
+ ${[0,.5,1].map(f=>`<line x1="30" x2="392" y1="${150-f*120}" y2="${150-f*120}" stroke="#262c42" stroke-dasharray="3 3"/><text x="26" y="${153-f*120}" text-anchor="end">${short(mx*f)}</text>`).join('')}
+ <path d="${ln} L${X(11)} 150 L${X(0)} 150Z" fill="url(#gr)"/><path class="ln" d="${ln}" fill="none" stroke="#7c6cff" stroke-width="2.5" stroke-linejoin="round"/>
+ ${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#0b0e1a" stroke="#b3a9ff" stroke-width="2"><title>${new Date(now.getFullYear(),now.getMonth()+i,1).toLocaleDateString('tr-TR',{month:'long',year:'numeric'})}: ${money(v[i],S.disp)}</title></circle>`).join('')}
+ ${pts.map((p,i)=>i%2?'':`<text x="${p[0]}" y="168" text-anchor="middle">${new Date(now.getFullYear(),now.getMonth()+i,1).toLocaleDateString('tr-TR',{month:'short'})}</text>`).join('')}</svg>`}
+
+function render(){
+ const A=S.subs.filter(s=>!s.off);let sum=0,miss=0;const by=C.map(()=>0);
+ A.forEach(s=>{const v=conv(mo(s),s.c,S.disp);if(v==null)miss++;else{sum+=v;by[ci(s)]+=v}});
+ $('#cs').innerHTML=Object.keys(SYM).map(c=>`<button data-cur="${c}" aria-pressed="${c===S.disp}">${SYM[c]} ${c}</button>`).join('');
+ $('#rt').textContent=R?`1 $ = ${new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2}).format(R.r.TRY)} ₺ · ${new Date(R.t).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${Date.now()-R.t>864e5?' (eski kur)':''}`:'Kur alınamadı';
+ const up=A.map(s=>{const d=nxt(s);return{s,d,n:days(d)}}).filter(o=>o.n<=30).sort((x,y)=>x.n-y.n);
+ $('#s1').innerHTML=`<div class="k">Aktif abonelik</div><div class="big">${A.length}</div><span class="pill v">${up.length} ödeme 30 gün içinde</span>`;
+ $('#s2').innerHTML=`<div class="k">Aylık harcama</div><div class="big">${money(sum,S.disp)}</div><span class="pill">Yıllık ≈ ${money(sum*12,S.disp)}</span>`;
+ $('#ms').textContent=miss?`${miss} dövizli kayıt, kur alınamadığı için hesaba dahil değil.`:'';
+ $('#cm').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cm===cm));
+ $('#cv').innerHTML=A.length?chart(A):'<p class="empty">Abonelik eklediğinde harcama grafiğin burada görünecek.</p>';
+ let off=25,seg='';
+ by.forEach((v,i)=>{if(!v)return;const p=v/sum*100;seg+=`<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${COL[i]}" stroke-width="5" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${off}"/>`;off-=p});
+ $('#ds').innerHTML=sum>0?`<div class="don"><svg viewBox="0 0 42 42" aria-hidden="true"><circle r="15.9155" cx="21" cy="21" fill="none" stroke="#1d2233" stroke-width="5"/>${seg}</svg><div class="dc"><span class="chip">Aylık</span><b>${money(sum,S.disp)}</b></div></div><div class="leg">${by.map((v,i)=>v?`<span><i style="background:${COL[i]}"></i>${C[i]} %${Math.round(v/sum*100)}</span>`:'').join('')}</div>`:'<p class="empty">Kategori dağılımın burada görünecek.</p>';
+ $('#uc').textContent=up.length?`${up.length} ödeme yaklaşıyor`:'Önümüzdeki 30 gün';
+ $('#up').innerHTML=up.length?up.slice(0,6).map(o=>`<div class="qr"><div class="av" style="background:${COL[ci(o.s)]}">${esc(o.s.n[0])}</div><div class="n"><b>${esc(o.s.n)}</b><span class="chip">${fd(o.d)} · ${money(o.s.a,o.s.c)}</span></div><span class="pill ${o.n<=3?'r':''}">${left(o.n)}</span></div>`).join(''):'<p class="empty">Yaklaşan ödeme yok.</p>';
+ const due=up.filter(o=>o.s.r>0&&o.n<=o.s.r);
+ $('#dot').hidden=!due.length;
+ $('#bn').innerHTML=due.length?`<div class="ban">${due.map(o=>`<p><b>${esc(o.s.n)}</b>: ${left(o.n)} · ${money(o.s.a,o.s.c)}</p>`).join('')}</div>`:'';
+ const qv=$('#q').value.trim().toLocaleLowerCase('tr');
+ const L=S.subs.filter(s=>(flt==='all'||(flt==='off')===!!s.off)&&s.n.toLocaleLowerCase('tr').includes(qv)).map(s=>({s,d:nxt(s)})).sort((x,y)=>(!!x.s.off-!!y.s.off)||x.d-y.d);
+ $('#ct').textContent=L.length+' kayıt';
+ $('#ls').innerHTML=L.length?L.map(({s,d})=>`<div class="tr ${s.off?'off':''}"><div class="nm"><div class="av" style="background:${COL[ci(s)]}">${esc(s.n[0])}</div><div><b>${esc(s.n)}</b><span class="chip">${FL[s.f]} · ${esc(s.k)}</span></div></div><div class="p">${money(s.a,s.c)}</div><div>${s.off?'—':fd(d)}</div><div class="st ${s.off?'o':'a'}">${s.off?'İptal':'Aktif'}</div>
+ <div class="act"><button data-a="ed" data-id="${s.id}">Düzenle</button><button data-a="of" data-id="${s.id}">${s.off?'Yeniden başlat':'İptal ettim'}</button><button data-a="dl" data-id="${s.id}" class="${armed===s.id?'arm':''}">${armed===s.id?'Emin misin?':'Sil'}</button></div></div>`).join(''):'<p class="empty">'+(S.subs.length?'Bu aramada kayıt yok.':'Henüz kayıt yok. “Abonelik ekle” ile başla: platformu ve planı seç, güncel fiyat otomatik gelsin.')+'</p>'}
+
+function notify(){
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ let sent={};try{sent=JSON.parse(localStorage.getItem(NK))||{}}catch{}
+ S.subs.filter(s=>!s.off&&s.r>0).forEach(s=>{const d=nxt(s),n=days(d),k=s.id+iso(d);if(n<=s.r&&!sent[k]){sent[k]=1;new Notification('Ödematik',{body:`${s.n}: ${left(n)} · ${money(s.a,s.c)}`})}});
+ try{localStorage.setItem(NK,JSON.stringify(sent))}catch{}}
+
+// Premium: takvim dosyası. PREMIUM bayrağı yalnızca arayüzü kilitler; gerçek erişim kontrolü için ödeme + sunucu gerekir.
+function ics(list){
+ if(!list.length)return alert('Takvime aktarılacak aktif abonelik yok.');
+ const z=n=>String(n).padStart(2,'0'),d8=d=>`${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}`,e=t=>String(t).replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'),n=new Date(),st=`${n.getUTCFullYear()}${z(n.getUTCMonth()+1)}${z(n.getUTCDate())}T${z(n.getUTCHours())}${z(n.getUTCMinutes())}00Z`;
+ const o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Odematik//TR','CALSCALE:GREGORIAN'];
+ list.forEach(s=>{const a=new Date(s.date+'T00:00'),dd=a.getDate();
+  const rr=s.f==='w'?'FREQ=WEEKLY':s.f==='y'?'FREQ=YEARLY':dd>28?`FREQ=MONTHLY;BYMONTHDAY=${Array.from({length:32-dd},(_,i)=>dd+i).join(',')},-1;BYSETPOS=1`:'FREQ=MONTHLY';
+  o.push('BEGIN:VEVENT',`UID:${s.id}@odematik`,'DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+d8(a),'RRULE:'+rr,'SUMMARY:'+e(s.n+' ödemesi'),'DESCRIPTION:'+e(`${money(s.a,s.c)} · ${FL[s.f]}`));
+  if(s.r>0)o.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(s.n),`TRIGGER:-PT${s.r*24-9}H`,'END:VALARM');
+  o.push('END:VEVENT')});
+ o.push('END:VCALENDAR');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.join('\r\n')],{type:'text/calendar'}));a.download='odematik.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}
+
+const fm=$('#f'),dg=$('#fd');
+fm.p.innerHTML=C.map((c,i)=>`<optgroup label="${c}">${P.map((p,j)=>p[1]===i?`<option value="${j}">${esc(p[0])}</option>`:'').join('')}</optgroup>`).join('')+'<option value="x">Listede yok, kendim gireyim</option>';
+fm.k.innerHTML=C.map(c=>`<option>${c}</option>`).join('');
+function plans(){
+ const x=fm.p.value==='x';$('#lq').hidden=x;$('#ln').hidden=!x;$('#lk').hidden=!x;
+ if(x)return;
+ const pl=P[fm.p.value][2];
+ fm.q.innerHTML=pl.map((q,i)=>`<option value="${i}">${esc(q[0])} · ${money(q[1],'TRY')}</option>`).join('')+'<option value="x">Başka plan / kendi fiyatım</option>';
+ fm.q.value=pl.length?'0':'x';applyPlan()}
+function applyPlan(){
+ if(fm.p.value==='x'||fm.q.value==='x')return;
+ const q=P[fm.p.value][2][fm.q.value];fm.a.value=q[1];fm.c.value='TRY';fm.f.value=q[2]||'m'}
+function openForm(id){editId=id;const s=S.subs.find(x=>x.id===id);
+ $('#ft').textContent=s?'Aboneliği düzenle':'Yeni abonelik ekle';fm.reset();
+ fm.date.value=s?s.date:iso(new Date());fm.r.value=s?s.r:3;
+ if(s){fm.p.value='x';plans();fm.n.value=s.n;fm.k.value=C.includes(s.k)?s.k:'Diğer';fm.a.value=s.a;fm.c.value=s.c;fm.f.value=s.f}
+ else{fm.p.selectedIndex=0;plans();fm.c.value='TRY'}
+ dg.showModal()}
+fm.p.onchange=plans;fm.q.onchange=applyPlan;
+fm.onsubmit=e=>{e.preventDefault();
+ const x=fm.p.value==='x',pl=x?null:P[fm.p.value],q=!x&&fm.q.value!=='x'?pl[2][fm.q.value]:null;
+ const o={n:(x?fm.n.value.trim():pl[0]+(q?' · '+q[0]:'')).slice(0,60),k:x?fm.k.value:C[pl[1]],a:Math.max(0,+fm.a.value),c:fm.c.value,f:fm.f.value,date:fm.date.value,r:+fm.r.value};
+ if(!o.n||!isFinite(o.a)||!o.date){fm.n.focus();return}
+ const s=S.subs.find(y=>y.id===editId);if(s)Object.assign(s,o);else S.subs.push({id:uid(),off:false,...o});
+ save();dg.close();render();notify()};
+$('#cx').onclick=()=>dg.close();
+$('#add').onclick=()=>openForm(null);
+$('#pb').onclick=$('#pb2').onclick=()=>$('#pv').showModal();
+$('#pm').onclick=$('#nv').onclick=()=>PREMIUM?ics(S.subs.filter(s=>!s.off)):$('#pd').showModal();
+$('#rf').onclick=()=>rates(true);
+$('#bell').onclick=()=>{if(!('Notification' in window))return alert('Bu tarayıcı bildirimleri desteklemiyor.');Notification.requestPermission().then(p=>{if(p==='granted'){notify();alert('Bildirimler açık. Ödeme günü yaklaşınca site açıkken haber verilir.')}})};
+$('#cm').onclick=e=>{if(e.target.dataset.cm){cm=e.target.dataset.cm;render()}};
+$('#sf').onchange=e=>{flt=e.target.value;render()};$('#q').oninput=render;
+document.addEventListener('click',e=>{const b=e.target;
+ if(b.dataset.cur){S.disp=b.dataset.cur;save();render()}
+ const id=b.dataset.id,s=S.subs.find(x=>x.id===id);if(!s)return;
+ if(b.dataset.a==='ed')openForm(id);
+ if(b.dataset.a==='of'){s.off=!s.off;save();render()}
+ if(b.dataset.a==='dl'){if(armed===id){S.subs=S.subs.filter(x=>x.id!==id);armed=null;save()}else{armed=id;setTimeout(()=>{if(armed===id){armed=null;render()}},3e3)}render()}});
+
+// Owner-only local backup tools. Shortcut: Ctrl/Cmd + Shift + 9.
+const ownerDialog = document.getElementById('ownerBackup');
+const ownerFile = document.getElementById('ownerFile');
+const ownerStatus = document.getElementById('ownerBackupStatus');
+
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.code === 'Digit9') {
+    e.preventDefault();
+    ownerDialog.showModal();
+  }
+});
+document.getElementById('ownerClose').addEventListener('click', () => ownerDialog.close());
+
+document.getElementById('ownerExport').addEventListener('click', () => {
+  const backup = {
+    app: 'Odematik', formatVersion: 1, createdAt: new Date().toISOString(),
+    data: {
+      subscriptions: S, rates: R,
+      notificationHistory: (() => {
+        try { return JSON.parse(localStorage.getItem(NK)) || {}; } catch { return {}; }
+      })()
+    }
+  };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `odematik-yedek-${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  ownerStatus.textContent = 'Yedek dosyası oluşturuldu. Dosyayı güvenli bir yerde sakla.';
+});
+document.getElementById('ownerImport').addEventListener('click', () => ownerFile.click());
+
+ownerFile.addEventListener('change', async () => {
+  const file = ownerFile.files && ownerFile.files[0];
+  if (!file) return;
+  try {
+    const backup = JSON.parse(await file.text());
+    const data = backup && backup.data;
+    const restored = data && data.subscriptions;
+    if (backup.app !== 'Odematik' || backup.formatVersion !== 1 ||
+        !restored || !Array.isArray(restored.subs) ||
+        !restored.subs.every(s => s && typeof s.id === 'string' &&
+          typeof s.n === 'string' && Number.isFinite(Number(s.a)) &&
+          ['TRY','USD','EUR','GBP'].includes(s.c) &&
+          ['w','m','y'].includes(s.f) && typeof s.date === 'string')) {
+      throw new Error('Dosya geçerli bir Ödematik yedeği değil.');
+    }
+    if (!confirm('Mevcut abonelik kayıtların yedekteki kayıtlarla değiştirilecek. Devam edilsin mi?')) return;
+    S = {subs: restored.subs, disp: ['TRY','USD','EUR','GBP'].includes(restored.disp) ? restored.disp : 'TRY'};
+    save();
+    if (data.rates && data.rates.r && typeof data.rates.t === 'number') {
+      R = data.rates; try { localStorage.setItem(RK, JSON.stringify(R)); } catch {}
+    }
+    if (data.notificationHistory && typeof data.notificationHistory === 'object') {
+      try { localStorage.setItem(NK, JSON.stringify(data.notificationHistory)); } catch {}
+    }
+    render();
+    ownerStatus.textContent = 'Yedek başarıyla geri yüklendi.';
+  } catch (err) {
+    ownerStatus.textContent = err && err.message ? err.message : 'Yedek okunamadı.';
+  } finally { ownerFile.value = ''; }
+});
+
+
+const feedbackForm=document.getElementById('feedbackForm');
+if(feedbackForm){
+ feedbackForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  const kind=document.getElementById('fbType').value;
+  const rating=document.getElementById('fbRating').value;
+  const message=document.getElementById('fbMessage').value.trim();
+  if(!message){document.getElementById('fbMessage').focus();return;}
+  const subject=encodeURIComponent('Ödematik geri bildirimi: '+kind);
+  const body=encodeURIComponent('Görüş türü: '+kind+'\nPuan: '+rating+'\n\nMesaj:\n'+message);
+  document.getElementById('fbStatus').textContent='E-posta uygulaman açılıyor. Gönderim için e-postayı onaylayıp göndermelisin.';
+  window.location.href='mailto:adogukan572@gmail.com?subject='+subject+'&body='+body;
+ });
+}
+
+render();rates(false);notify();setInterval(()=>{rates(false);notify()},18e5);
+})();
+</script></body></html>
