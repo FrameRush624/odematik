@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10131d">
+<title>Ödematik | Ödeme Kontrol Merkezi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131d;color:#f4f5fa;font-family:Arial,sans-serif}
+.container{max-width:1000px;margin:auto;padding:24px 18px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.logo{font-size:26px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#8b7cff}
+.tag{font-size:12px;color:#a4a8b8;margin-top:5px}
+button{border:0;border-radius:10px;padding:12px 17px;background:#7867f7;color:white;font-weight:bold;cursor:pointer}
+button:hover{opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.card{background:#1a1f2e;border:1px solid #292f42;border-radius:16px;padding:19px}
+.card small{color:#a4a8b8}
+.card h2{font-size:25px;margin:12px 0 0}
+.section{margin-top:28px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.section h3{font-size:19px}
+.list{display:grid;gap:10px;margin-top:15px}
+.item{background:#1a1f2e;border:1px solid #292f42;border-radius:13px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.item strong{display:block;margin-bottom:6px}
+.muted{color:#a4a8b8;font-size:12px}
+.amount{font-weight:bold;text-align:right}
+.delete{background:#343044;padding:8px 10px;margin-top:8px;font-size:11px}
+.empty{padding:30px;text-align:center;color:#a4a8b8;background:#1a1f2e;border-radius:14px}
+.modal{display:none;position:fixed;inset:0;background:#000b;align-items:center;justify-content:center;padding:16px;z-index:5}
+.modal.show{display:flex}
+.dialog{width:100%;max-width:430px;background:#1a1f2e;padding:22px;border-radius:17px}
+.dialog h3{margin-top:0}
+label{display:block;font-size:13px;color:#c2c5d1;margin:14px 0 7px}
+input,select{width:100%;padding:13px;border-radius:9px;border:1px solid #343b50;background:#10131d;color:white;font-size:15px}
+.actions{display:flex;gap:10px;margin-top:20px}
+.actions button{flex:1}
+.cancel{background:#343b50}
+footer{text-align:center;color:#777f93;font-size:12px;margin:35px 0 10px}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stats .card:last-child{grid-column:span 2}.container{padding:20px 14px}.item{padding:13px}.card h2{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div>
+<div class="logo">Öde<span>matik</span></div>
+<div class="tag">Düzenli ödemelerinin kontrolü sende.</div>
+</div>
+<button onclick="openModal()">+ Abonelik ekle</button>
+</header>
+
+<div class="stats">
+<div class="card">
+<small>Aylık harcama</small>
+<h2 id="monthly">₺0</h2>
+</div>
+<div class="card">
+<small>Yıllık harcama</small>
+<h2 id="yearly">₺0</h2>
+</div>
+<div class="card">
+<small>Aktif abonelik</small>
+<h2 id="count">0</h2>
+</div>
+</div>
+
+<div class="section">
+<div class="section-head">
+<h3>Aboneliklerim</h3>
+<span class="muted" id="total"></span>
+</div>
+<div class="list" id="subscriptions"></div>
+</div>
+
+<div class="section">
+<h3>Yaklaşan ödemeler</h3>
+<div class="list" id="upcoming"></div>
+</div>
+
+<footer>Ödematik · Verilerin bu tarayıcıda saklanır.</footer>
+</div>
+
+<div class="modal" id="modal">
+<div class="dialog">
+<h3>Yeni abonelik ekle</h3>
+<form id="form">
+<label>Abonelik adı</label>
+<input id="name" placeholder="Örn. Netflix" required maxlength="50">
+
+<label>Ücret (TL)</label>
+<input id="price" type="number" min="0.01" step="0.01" placeholder="199.99" required>
+
+<label>Ödeme sıklığı</label>
+<select id="frequency">
+<option value="monthly">Aylık</option>
+<option value="yearly">Yıllık</option>
+<option value="weekly">Haftalık</option>
+</select>
+
+<label>Sonraki ödeme tarihi</label>
+<input id="date" type="date" required>
+
+<div class="actions">
+<button type="button" class="cancel" onclick="closeModal()">Vazgeç</button>
+<button type="submit">Kaydet</button>
+</div>
+</form>
+</div>
+</div>
+
+<script>
+const KEY="odematik_subscriptions_v1";
+let subscriptions=[];
+try{subscriptions=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(subscriptions))subscriptions=[];}catch(e){subscriptions=[];}
+
+const money=n=>new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"}).format(n);
+const dateText=d=>new Date(d+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
+
+function save(){
+localStorage.setItem(KEY,JSON.stringify(subscriptions));
+render();
+}
+function monthlyCost(s){
+return s.frequency==="yearly"?s.price/12:s.frequency==="weekly"?s.price*52/12:s.price;
+}
+function render(){
+const active=subscriptions;
+const total=active.reduce((a,s)=>a+monthlyCost(s),0);
+document.getElementById("monthly").textContent=money(total);
+document.getElementById("yearly").textContent=money(total*12);
+document.getElementById("count").textContent=active.length;
+document.getElementById("total").textContent=active.length+" kayıt";
+
+const list=document.getElementById("subscriptions");
+list.innerHTML="";
+if(!active.length)list.innerHTML='<div class="empty">Henüz abonelik eklemedin.<br>İlk aboneliğini ekleyerek başlayabilirsin.</div>';
+
+active.forEach(s=>{
+const div=document.createElement("div");
+div.className="item";
+const left=document.createElement("div");
+const title=document.createElement("strong");
+title.textContent=s.name;
+const sub=document.createElement("div");
+sub.className="muted";
+sub.textContent=(s.frequency==="yearly"?"Yıllık":s.frequency==="weekly"?"Haftalık":"Aylık")+" ödeme · "+dateText(s.date);
+left.append(title,sub);
+const right=document.createElement("div");
+right.className="amount";
+const price=document.createElement("div");
+price.textContent=money(s.price);
+const del=document.createElement("button");
+del.className="delete";
+del.textContent="Sil";
+del.onclick=()=>removeSubscription(s.id);
+right.append(price,del);
+div.append(left,right);
+list.append(div);
+});
+
+const upcoming=document.getElementById("upcoming");
+upcoming.innerHTML="";
+const sorted=[...active].sort((a,b)=>a.date.localeCompare(b.date));
+if(!sorted.length)upcoming.innerHTML='<div class="empty">Yaklaşan ödeme bulunmuyor.</div>';
+sorted.forEach(s=>{
+const div=document.createElement("div");
+div.className="item";
+const left=document.createElement("div");
+const title=document.createElement("strong");
+title.textContent=s.name;
+const sub=document.createElement("div");
+sub.className="muted";
+sub.textContent=dateText(s.date);
+left.append(title,sub);
+const price=document.createElement("div");
+price.className="amount";
+price.textContent=money(s.price);
+div.append(left,price);
+upcoming.append(div);
+});
+}
+function removeSubscription(id){
+if(confirm("Bu aboneliği silmek istiyor musun?")){
+subscriptions=subscriptions.filter(s=>s.id!==id);
+save();
+}
+}
+function openModal(){
+document.getElementById("modal").classList.add("show");
+document.getElementById("date").value=new Date().toISOString().slice(0,10);
+}
+function closeModal(){document.getElementById("modal").classList.remove("show");}
+document.getElementById("form").addEventListener("submit",e=>{
+e.preventDefault();
+const name=document.getElementById("name").value.trim();
+const price=Number(document.getElementById("price").value);
+const date=document.getElementById("date").value;
+if(!name||!Number.isFinite(price)||price<=0||!date)return;
+subscriptions.push({
+id:Date.now().toString(),
+name,
+price,
+date,
+frequency:document.getElementById("frequency").value
+});
+save();
+e.target.reset();
+closeModal();
+});
+render();
+</script>
+</body>
+</html>
