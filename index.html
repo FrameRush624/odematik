@@ -4,21 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101321">
+<meta name="description" content="Ödematik ile Netflix, Spotify, YouTube Premium ve diğer düzenli aboneliklerini tek yerde takip et. Aylık harcamalarını gör, ödeme tarihlerini kaçırma.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Ödematik — Aboneliklerini kontrol et">
+<meta property="og:description" content="Tüm aboneliklerin, ödeme tarihlerin ve düzenli harcamaların tek yerde.">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Ödematik — Aboneliklerini kontrol et">
+<meta name="twitter:description" content="Düzenli ödemelerini kolayca takip et.">
 <title>Ödematik — Aboneliklerini kontrol et</title>
 <style>
 :root{--bg:#0d1020;--panel:#171c2d;--panel2:#1d2438;--line:#2a3249;--text:#f4f6ff;--muted:#9ba4bb;--purple:#8065f5;--purple2:#a18dff;--green:#42d6a4;--red:#ff7185;--amber:#f5bd61}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#27204b 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1100px;margin:auto;padding:28px 22px 60px}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{font-size:29px;font-weight:850;letter-spacing:-1.3px}.brand span{color:var(--purple2)}.tagline{color:var(--muted);margin-top:2px}.primary{border:0;border-radius:14px;padding:13px 18px;background:linear-gradient(135deg,var(--purple),#6b50e8);color:white;font-weight:700;box-shadow:0 8px 24px #8065f533}.secondary{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 13px}.ghost{border:0;background:transparent;color:var(--muted);padding:8px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card,.panel{background:linear-gradient(145deg,#1a2032,#151a2a);border:1px solid var(--line);border-radius:20px;padding:20px}.metric-label{color:var(--muted);font-size:14px}.metric{font-size:28px;font-weight:800;margin-top:8px;letter-spacing:-.8px}.metric-sub{font-size:12px;color:var(--muted);margin-top:3px}.section{margin-top:28px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.section h2{font-size:19px;margin:0}.muted{color:var(--muted)}.two{display:grid;grid-template-columns:1.25fr .75fr;gap:15px}.list{display:grid;gap:10px}.sub{display:flex;align-items:center;gap:13px;padding:14px;background:#171d2e;border:1px solid var(--line);border-radius:15px}.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#2a2450;color:#c7baff;font-weight:800;font-size:17px;flex:none}.sub-main{min-width:0;flex:1}.sub-name{font-weight:750}.sub-meta{font-size:12px;color:var(--muted)}.sub-price{text-align:right;font-weight:750;white-space:nowrap}.sub-actions{display:flex;gap:5px;margin-top:5px;justify-content:flex-end}.tiny{font-size:12px;padding:5px 8px;border-radius:8px}.danger{color:var(--red)}.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-size:11px;color:var(--muted)}.empty{padding:30px;text-align:center;color:var(--muted);background:#171d2e;border:1px dashed var(--line);border-radius:16px}.toolbar{display:flex;gap:9px;flex-wrap:wrap}.toolbar input,.toolbar select,.field input,.field select{background:#101525;border:1px solid #333c55;border-radius:11px;padding:11px 12px;color:var(--text);width:100%;outline:none}.toolbar input{flex:1;min-width:170px}.toolbar select{width:auto}.bar-wrap{height:10px;background:#252c40;border-radius:20px;overflow:hidden;margin-top:12px}.bar{height:100%;background:linear-gradient(90deg,var(--purple),var(--green));border-radius:20px}.upcoming{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.upcoming:last-child{border:0}.premium{background:linear-gradient(120deg,#2c2458,#1a2033 70%);border:1px solid #6553b8;border-radius:20px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:18px}.premium h3{margin:0 0 5px}.premium p{margin:0;color:#c0badb;font-size:13px}.premium ul{margin:12px 0 0;padding-left:18px;color:#d4d0e8;font-size:13px}.modal-back{position:fixed;inset:0;background:#050711c9;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-back.show{display:flex}.modal{width:min(100%,480px);max-height:92vh;overflow:auto;background:#1a2031;border:1px solid #39425b;border-radius:22px;padding:22px;box-shadow:0 25px 80px #0009}.modal h2{margin:0 0 17px}.field{margin:12px 0}.field label{display:block;color:#b7bfd1;font-size:13px;margin-bottom:6px}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#293149;border:1px solid #48536e;border-radius:12px;padding:11px 16px;display:none;z-index:20;max-width:90%;text-align:center}.toast.show{display:block}.foot{text-align:center;color:#727d96;font-size:12px;margin-top:30px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{font-size:29px;font-weight:850;letter-spacing:-1.3px}.brand span{color:var(--purple2)}.tagline{color:var(--muted);margin-top:2px}.primary{border:0;border-radius:14px;padding:13px 18px;background:linear-gradient(135deg,var(--purple),#6b50e8);color:white;font-weight:700;box-shadow:0 8px 24px #8065f533}.secondary{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 13px}.ghost{border:0;background:transparent;color:var(--muted);padding:8px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card,.panel{background:linear-gradient(145deg,#1a2032,#151a2a);border:1px solid var(--line);border-radius:20px;padding:20px}.metric-label{color:var(--muted);font-size:14px}.metric{font-size:28px;font-weight:800;margin-top:8px;letter-spacing:-.8px}.metric-sub{font-size:12px;color:var(--muted);margin-top:3px}.section{margin-top:28px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.section h2{font-size:19px;margin:0}.muted{color:var(--muted)}.two{display:grid;grid-template-columns:1.25fr .75fr;gap:15px}.list{display:grid;gap:10px}.sub{display:flex;align-items:center;gap:13px;padding:14px;background:#171d2e;border:1px solid var(--line);border-radius:15px}.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#2a2450;color:#c7baff;font-weight:800;font-size:17px;flex:none}.sub-main{min-width:0;flex:1}.sub-name{font-weight:750}.sub-meta{font-size:12px;color:var(--muted)}.sub-price{text-align:right;font-weight:750;white-space:nowrap}.sub-actions{display:flex;gap:5px;margin-top:5px;justify-content:flex-end}.tiny{font-size:12px;padding:5px 8px;border-radius:8px}.danger{color:var(--red)}.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-size:11px;color:var(--muted)}.empty{padding:30px;text-align:center;color:var(--muted);background:#171d2e;border:1px dashed var(--line);border-radius:16px}.toolbar{display:flex;gap:9px;flex-wrap:wrap}.toolbar input,.toolbar select,.field input,.field select{background:#101525;border:1px solid #333c55;border-radius:11px;padding:11px 12px;color:var(--text);width:100%;outline:none}.toolbar input{flex:1;min-width:170px}.toolbar select{width:auto}.bar-wrap{height:10px;background:#252c40;border-radius:20px;overflow:hidden;margin-top:12px}.bar{height:100%;background:linear-gradient(90deg,var(--purple),var(--green));border-radius:20px}.upcoming{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.upcoming:last-child{border:0}.premium{background:linear-gradient(120deg,#2c2458,#1a2033 70%);border:1px solid #6553b8;border-radius:20px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:18px}.premium h3{margin:0 0 5px}.premium p{margin:0;color:#c0badb;font-size:13px}.premium ul{margin:12px 0 0;padding-left:18px;color:#d4d0e8;font-size:13px}.modal-back{position:fixed;inset:0;background:#050711c9;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-back.show{display:flex}.modal{width:min(100%,480px);max-height:92vh;overflow:auto;background:#1a2031;border:1px solid #39425b;border-radius:22px;padding:22px;box-shadow:0 25px 80px #0009}.modal h2{margin:0 0 17px}.field{margin:12px 0}.field label{display:block;color:#b7bfd1;font-size:13px;margin-bottom:6px}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#293149;border:1px solid #48536e;border-radius:12px;padding:11px 16px;display:none;z-index:20;max-width:90%;text-align:center}.toast.show{display:block}.foot{text-align:center;color:#727d96;font-size:12px;margin-top:30px}.foot a{color:#b7aaff;text-decoration:none;margin:0 7px}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tools button{font-size:12px}.note{font-size:12px;color:var(--muted);margin-top:7px}.template-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.template-grid button{text-align:left}.currency-total{font-size:12px;color:var(--muted);margin-top:4px}
 @media(max-width:720px){.wrap{padding:21px 15px 45px}header{align-items:flex-start}.brand{font-size:25px}.tagline{font-size:12px}.primary{padding:11px 12px;font-size:13px}.grid{grid-template-columns:repeat(2,1fr);gap:9px}.grid .card:last-child{grid-column:1/-1}.card{padding:15px}.metric{font-size:23px}.two{grid-template-columns:1fr}.premium{align-items:flex-start;flex-direction:column}.section{margin-top:23px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><div><div class="brand">Öde<span>matik</span></div><div class="tagline">Düzenli ödemelerin kontrolü sende.</div></div><button class="primary" id="addBtn">＋ Abonelik ekle</button></header>
+<header><div><div class="brand">Öde<span>matik</span></div><div class="tagline">Düzenli ödemelerin kontrolü sende.</div></div><div class="toolbar"><button class="secondary" id="notifyBtn">🔔 Bildirimleri aç</button><button class="primary" id="addBtn">＋ Abonelik ekle</button></div></header>
 <section class="grid">
- <div class="card"><div class="metric-label">Aylık harcama</div><div class="metric" id="monthly">₺0,00</div><div class="metric-sub">Aktif aboneliklerin</div></div>
- <div class="card"><div class="metric-label">Yıllık tahmini harcama</div><div class="metric" id="yearly">₺0,00</div><div class="metric-sub">Mevcut ücretlerle</div></div>
+ <div class="card"><div class="metric-label">Aylık harcama</div><div class="metric" id="monthly">₺0,00</div><div class="currency-total" id="monthlyOther"></div><div class="metric-sub">Aktif aboneliklerin</div></div>
+ <div class="card"><div class="metric-label">Yıllık tahmini harcama</div><div class="metric" id="yearly">₺0,00</div><div class="currency-total" id="yearlyOther"></div><div class="metric-sub">Mevcut ücretlerle</div></div>
  <div class="card"><div class="metric-label">Aktif abonelik</div><div class="metric" id="count">0</div><div class="metric-sub" id="nextHint">Henüz kayıt yok</div></div>
 </section>
 <section class="section two">
@@ -27,18 +34,23 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;ma
 </section>
 <section class="section">
  <div class="section-head"><h2>Aboneliklerim</h2><span class="muted" id="recordCount">0 kayıt</span></div>
- <div class="toolbar"><input id="search" placeholder="Abonelik ara…"><select id="filter"><option value="all">Tüm kayıtlar</option><option value="active">Aktif</option><option value="cancelled">İptal edilenler</option></select></div>
+ <div class="toolbar"><button class="secondary" id="templatesBtn">Hazır servis şablonları</button><input id="search" placeholder="Abonelik ara…"><select id="filter"><option value="all">Tüm kayıtlar</option><option value="active">Aktif</option><option value="cancelled">İptal edilenler</option></select></div>
  <div class="list" id="subscriptions" style="margin-top:12px"></div>
 </section>
-<section class="section premium">
- <div><h3>✦ Ödematik Premium</h3><p>Daha kapsamlı kontrol ve gelişmiş araçlar.</p><ul><li>Sınırsız abonelik takibi</li><li>Gelişmiş harcama analizleri ve dışa aktarma</li><li>Çoklu cihaz senkronizasyonu ve e-posta hatırlatmaları</li></ul></div>
- <div><span class="pill">Premium planı yakında</span></div>
+<section class="section panel">
+ <div class="section-head"><h2>Verilerini yönet</h2><span class="pill">Ücretsiz</span></div>
+ <p class="muted" style="margin:0">Kayıtlarını yedekle, geri yükle veya elektronik tablo olarak dışa aktar.</p>
+ <div class="tools"><button class="secondary" id="exportJson">JSON yedeği indir</button><button class="secondary" id="importJson">JSON yedeği yükle</button><button class="secondary" id="exportCsv">CSV indir</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
 </section>
-<div class="foot">Ödematik · Kayıtların bu tarayıcıda saklanır. Banka hesabına erişmez.</div>
+<div class="foot">Ödematik · Verilerin bu tarayıcıda saklanır. Banka hesabına erişmez.
+<div style="margin-top:9px"><a href="#" id="aboutLink">Hakkında</a><a href="#" id="privacyLink">Gizlilik</a><a href="#" id="contactLink">İletişim</a></div>
+<div class="note">Hatırlatmalar yalnızca site açıkken ve bildirim izni verildiğinde kontrol edilir. Site kapalıyken bildirim garantisi yoktur.</div></div>
 </div>
+<div class="modal-back" id="templateModal"><div class="modal"><h2>Hazır abonelik seç</h2><p class="muted">Servisi seç; ad ve kategori otomatik doldurulsun. Ücreti sen gir.</p><div class="template-grid" id="templateGrid"></div><div class="form-actions"><button class="secondary" id="templateClose">Kapat</button></div></div></div>
+<div class="modal-back" id="infoModal"><div class="modal"><h2 id="infoTitle">Ödematik</h2><div id="infoBody" class="muted"></div><div class="form-actions"><button class="primary" id="infoClose">Kapat</button></div></div></div>
 <div class="modal-back" id="modal"><div class="modal"><h2 id="modalTitle">Yeni abonelik ekle</h2><form id="form">
  <div class="field"><label for="name">Abonelik adı</label><input id="name" maxlength="50" placeholder="Örn. Netflix" required></div>
- <div class="field"><label for="price">Ücret (₺)</label><input id="price" type="number" min="0.01" step="0.01" placeholder="199,99" required></div>
+ <div class="field"><label for="price">Ücret</label><input id="price" type="number" min="0.01" step="0.01" placeholder="199.99" required></div><div class="field"><label for="currency">Para birimi</label><select id="currency"><option value="TRY">Türk lirası (₺)</option><option value="USD">ABD doları ($)</option><option value="EUR">Euro (€)</option></select><div class="note">Farklı para birimleri çevrilmez; toplamlar ayrı gösterilir.</div></div>
  <div class="field"><label for="frequency">Ödeme sıklığı</label><select id="frequency"><option value="monthly">Aylık</option><option value="yearly">Yıllık</option><option value="weekly">Haftalık</option></select></div>
  <div class="field"><label for="date">Sonraki ödeme tarihi</label><input id="date" type="date" required></div>
  <div class="field"><label for="category">Kategori</label><select id="category"><option>Video / Dizi</option><option>Müzik</option><option>Oyun</option><option>Yazılım</option><option>Alışveriş</option><option>Diğer</option></select></div>
@@ -48,46 +60,58 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;ma
 <div class="toast" id="toast"></div>
 <script>
 const KEY='odematik_subscriptions_v2';
-let items=JSON.parse(localStorage.getItem(KEY)||'[]'), editing=null;
+let items=[];try{items=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(items))items=[]}catch{items=[]}let editing=null;
 const $=id=>document.getElementById(id);
-const money=n=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY'}).format(n||0);
+const money=(n,c='TRY')=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:c}).format(n||0);
 const dateFmt=s=>new Date(s+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
 const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
 function monthly(x){return x.frequency==='yearly'?x.price/12:x.frequency==='weekly'?x.price*52/12:x.price}
-function save(){localStorage.setItem(KEY,JSON.stringify(items));render()}
+function save(){localStorage.setItem(KEY,JSON.stringify(items));render();checkReminders()}
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
 function daysUntil(s){let a=new Date(today()+'T00:00:00'),b=new Date(s+'T00:00:00');return Math.round((b-a)/86400000)}
 function render(){
- const active=items.filter(x=>x.status!=='cancelled'),total=active.reduce((a,x)=>a+monthly(x),0);
- $('monthly').textContent=money(total);$('yearly').textContent=money(total*12);$('count').textContent=active.length;
+ const active=items.filter(x=>x.status!=='cancelled'),groups={};
+ active.forEach(x=>{const c=x.currency||'TRY';groups[c]=(groups[c]||0)+monthly(x)});
+ const total=groups.TRY||0;
+ $('monthly').textContent=money(total,'TRY');$('yearly').textContent=money(total*12,'TRY');$('count').textContent=active.length;
+ const others=Object.entries(groups).filter(([c])=>c!=='TRY');
+ $('monthlyOther').textContent=others.map(([c,v])=>money(v,c)+'/ay').join(' · ');
+ $('yearlyOther').textContent=others.map(([c,v])=>money(v*12,c)+'/yıl').join(' · ');
  const soon=[...active].sort((a,b)=>a.date.localeCompare(b.date))[0];
  $('nextHint').textContent=soon?'Sonraki ödeme: '+dateFmt(soon.date):'Henüz kayıt yok';
  $('spendSummary').textContent=active.length?`${active.length} aktif abonelik için aylık ortalama ${money(total)} harcıyorsun.`:'Abonelik eklediğinde harcama özetin burada görünecek.';
  $('spendBar').style.width=active.length?Math.min(100,total/Math.max(total,1000)*100)+'%':'0%';
  const upcoming=active.filter(x=>daysUntil(x.date)>=0&&daysUntil(x.date)<=30).sort((a,b)=>a.date.localeCompare(b.date));
  $('upCount').textContent=upcoming.length+' ödeme';
- $('upcoming').innerHTML=upcoming.length?upcoming.map(x=>`<div class="upcoming"><div><b>${esc(x.name)}</b><div class="sub-meta">${dateFmt(x.date)} · ${daysUntil(x.date)===0?'Bugün':daysUntil(x.date)+' gün kaldı'}</div></div><b>${money(x.price)}</b></div>`).join(''):'Yaklaşan ödeme bulunmuyor.';
+ $('upcoming').innerHTML=upcoming.length?upcoming.map(x=>`<div class="upcoming"><div><b>${esc(x.name)}</b><div class="sub-meta">${dateFmt(x.date)} · ${daysUntil(x.date)===0?'Bugün':daysUntil(x.date)+' gün kaldı'}</div></div><b>${money(x.price,x.currency||'TRY')}</b></div>`).join(''):'Yaklaşan ödeme bulunmuyor.';
  const q=$('search').value.toLocaleLowerCase('tr-TR'),f=$('filter').value;
  const shown=items.filter(x=>(!q||x.name.toLocaleLowerCase('tr-TR').includes(q))&&(f==='all'||(f==='active'?x.status!=='cancelled':x.status==='cancelled')));
  $('recordCount').textContent=items.length+' kayıt';
- $('subscriptions').innerHTML=shown.length?shown.map(x=>`<div class="sub"><div class="logo">${esc(x.name.slice(0,1).toUpperCase())}</div><div class="sub-main"><div class="sub-name">${esc(x.name)} ${x.status==='cancelled'?'<span class="pill">İptal edildi</span>':''}</div><div class="sub-meta">${esc(x.category)} · ${x.frequency==='monthly'?'Aylık':x.frequency==='yearly'?'Yıllık':'Haftalık'} ödeme · ${dateFmt(x.date)}</div></div><div><div class="sub-price">${money(x.price)}</div><div class="sub-actions"><button class="secondary tiny" onclick="editItem('${x.id}')">Düzenle</button><button class="secondary tiny" onclick="toggleItem('${x.id}')">${x.status==='cancelled'?'Aktifleştir':'İptal'}</button><button class="ghost tiny danger" onclick="deleteItem('${x.id}')">Sil</button></div></div></div>`).join(''):'<div class="empty">'+(items.length?'Aramana uygun kayıt bulunamadı.':'Henüz abonelik eklemedin. İlk aboneliğini ekleyerek başlayabilirsin.')+'</div>';
+ $('subscriptions').innerHTML=shown.length?shown.map(x=>`<div class="sub"><div class="logo">${esc(x.name.slice(0,1).toUpperCase())}</div><div class="sub-main"><div class="sub-name">${esc(x.name)} ${x.status==='cancelled'?'<span class="pill">İptal edildi</span>':''}</div><div class="sub-meta">${esc(x.category)} · ${x.frequency==='monthly'?'Aylık':x.frequency==='yearly'?'Yıllık':'Haftalık'} ödeme · ${dateFmt(x.date)}</div></div><div><div class="sub-price">${money(x.price,x.currency||'TRY')}</div><div class="sub-actions"><button class="secondary tiny" onclick="editItem('${x.id}')">Düzenle</button><button class="secondary tiny" onclick="toggleItem('${x.id}')">${x.status==='cancelled'?'Aktifleştir':'İptal'}</button><button class="ghost tiny danger" onclick="deleteItem('${x.id}')">Sil</button></div></div></div>`).join(''):'<div class="empty">'+(items.length?'Aramana uygun kayıt bulunamadı.':'Henüz abonelik eklemedin. İlk aboneliğini ekleyerek başlayabilirsin.')+'</div>';
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function openModal(x){editing=x?.id||null;$('modalTitle').textContent=x?'Aboneliği düzenle':'Yeni abonelik ekle';$('name').value=x?.name||'';$('price').value=x?.price??'';$('frequency').value=x?.frequency||'monthly';$('date').value=x?.date||today();$('category').value=x?.category||'Video / Dizi';$('reminder').value=x?.reminder??'3';$('modal').classList.add('show')}
+function openModal(x){editing=x?.id||null;$('modalTitle').textContent=x?'Aboneliği düzenle':'Yeni abonelik ekle';$('name').value=x?.name||'';$('price').value=x?.price??'';$('currency').value=x?.currency||'TRY';$('frequency').value=x?.frequency||'monthly';$('date').value=x?.date||today();$('category').value=x?.category||'Video / Dizi';$('reminder').value=x?.reminder??'3';$('modal').classList.add('show')}
 function closeModal(){$('modal').classList.remove('show')}
 $('addBtn').onclick=()=>{if(items.filter(x=>x.status!=='cancelled').length>=5){toast('Ücretsiz sürümde en fazla 5 aktif abonelik ekleyebilirsin.');return}openModal()};
 $('cancelBtn').onclick=closeModal;
 $('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
-$('form').onsubmit=e=>{e.preventDefault();let x={id:editing||crypto.randomUUID(),name:$('name').value.trim(),price:Number($('price').value),frequency:$('frequency').value,date:$('date').value,category:$('category').value,reminder:$('reminder').value,status:'active'};if(!x.name||!x.date||x.price<=0)return;if(editing){let old=items.find(z=>z.id===editing);x.status=old?.status||'active';items=items.map(z=>z.id===editing?x:z)}else items.push(x);save();closeModal();toast(editing?'Abonelik güncellendi.':'Abonelik eklendi.')};
+$('form').onsubmit=e=>{e.preventDefault();let x={id:editing||crypto.randomUUID(),name:$('name').value.trim(),price:Number($('price').value),currency:$('currency').value,frequency:$('frequency').value,date:$('date').value,category:$('category').value,reminder:$('reminder').value,status:'active'};if(!x.name||!x.date||x.price<=0)return;if(editing){let old=items.find(z=>z.id===editing);x.status=old?.status||'active';items=items.map(z=>z.id===editing?x:z)}else items.push(x);save();closeModal();toast(editing?'Abonelik güncellendi.':'Abonelik eklendi.')};
 window.editItem=id=>openModal(items.find(x=>x.id===id));
 window.toggleItem=id=>{items=items.map(x=>x.id===id?{...x,status:x.status==='cancelled'?'active':'cancelled'}:x);save();toast('Abonelik durumu güncellendi.')};
 window.deleteItem=id=>{if(confirm('Bu aboneliği tamamen silmek istiyor musun?')){items=items.filter(x=>x.id!==id);save();toast('Abonelik silindi.')}};
 $('search').oninput=render;$('filter').onchange=render;
-async function checkReminders(){
- const due=items.filter(x=>x.status!=='cancelled'&&Number(x.reminder)>0&&daysUntil(x.date)===Number(x.reminder));
- if(!due.length)return;
- if('Notification'in window&&Notification.permission==='granted'){due.forEach(x=>new Notification('Ödematik ödeme hatırlatması',{body:`${x.name} aboneliğinin ödemesine ${x.reminder} gün kaldı (${money(x.price)}).`}));}
-}
-render();checkReminders();
-</script>
-</body></html>
+
+const templates=[['Netflix','Video / Dizi'],['Spotify','Müzik'],['YouTube Premium','Video / Dizi'],['ChatGPT','Yazılım'],['PlayStation Plus','Oyun'],['Xbox Game Pass','Oyun'],['Disney+','Video / Dizi'],['Amazon Prime','Alışveriş']];
+$('templateGrid').innerHTML=templates.map(([n,c])=>`<button class="secondary" data-name="${n}" data-category="${c}">＋ ${n}</button>`).join('');
+$('templatesBtn').onclick=()=>$('templateModal').classList.add('show');
+$('templateClose').onclick=()=>$('templateModal').classList.remove('show');
+$('templateGrid').onclick=e=>{const b=e.target.closest('button[data-name]');if(!b)return;$('templateModal').classList.remove('show');openModal();$('name').value=b.dataset.name;$('category').value=b.dataset.category;$('price').focus()};
+function downloadFile(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('exportJson').onclick=()=>downloadFile('odematik-yedek-'+today()+'.json',JSON.stringify({version:1,exportedAt:new Date().toISOString(),subscriptions:items},null,2),'application/json');
+$('exportCsv').onclick=()=>{const rows=[['Ad','Ücret','Para birimi','Sıklık','Sonraki ödeme','Kategori','Hatırlatma (gün)','Durum'],...items.map(x=>[x.name,x.price,x.currency||'TRY',x.frequency,x.date,x.category,x.reminder,x.status])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');downloadFile('odematik-abonelikler-'+today()+'.csv',csv,'text/csv;charset=utf-8')};
+$('importJson').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());const arr=Array.isArray(data)?data:data.subscriptions;if(!Array.isArray(arr))throw Error();if(!confirm(`${arr.length} kayıt içe aktarılsın mı? Mevcut kayıtların üzerine eklenir.`))return;const valid=arr.filter(x=>x&&typeof x.name==='string'&&Number(x.price)>0&&['monthly','yearly','weekly'].includes(x.frequency)&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)).map(x=>({...x,id:crypto.randomUUID(),currency:['TRY','USD','EUR'].includes(x.currency)?x.currency:'TRY',status:x.status==='cancelled'?'cancelled':'active'}));items=[...items,...valid];save();toast(`${valid.length} kayıt içe aktarıldı.`)}catch{toast('Dosya okunamadı. Geçerli bir Ödematik JSON yedeği seç.')}e.target.value=''};
+function showInfo(title,body){$('infoTitle').textContent=title;$('infoBody').textContent=body;$('infoModal').classList.add('show')}
+$('infoClose').onclick=()=>$('infoModal').classList.remove('show');
+$('aboutLink').onclick=e=>{e.preventDefault();showInfo('Ödematik hakkında','Ödematik, düzenli abonelik ve ödeme tarihlerini takip etmene yardımcı olan ücretsiz bir araçtır. Bu sürümde hesap oluşturma, bulut senkronizasyonu veya banka bağlantısı yoktur.')};
+$('privacyLink').onclick=e=>{e.preventDefault();showInfo('Gizlilik','Ab
